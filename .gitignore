@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+runs/
+submissions/
+*.parquet
+*.csv
+*.pt
+*.bin
