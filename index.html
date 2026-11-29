@@ -6,7 +6,7 @@
   <title>Debate Heat · Measuring Emotion in Parliamentary Speech Without a Single Label</title>
   <meta name="description" content="Valence and arousal of 372,812 speeches from four parliaments, predicted without a single training label, and Debate Heat, a thermometer for parliamentary debate. Hi!ckathon, Hi! PARIS 2026.">
   <meta property="og:title" content="Debate Heat · Measuring Emotion in Parliamentary Speech Without a Single Label">
-  <meta property="og:description" content="Valence and arousal for four parliaments without a single label (leaderboard CCC 0.64 / 0.69), and an explainable thermometer for parliamentary debate.">
+  <meta property="og:description" content="Valence and arousal for four parliaments without a single label (leaderboard CCC 0.51 / 0.67), and an explainable thermometer for parliamentary debate.">
   <meta property="og:image" content="static/images/fig_pipeline.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,8 +74,8 @@
     <div class="stats">
       <div class="stat"><span class="stat-num">0</span><span class="stat-label">training labels and downloaded pre-trained weights in the leaderboard model</span></div>
       <div class="stat"><span class="stat-num">372,812</span><span class="stat-label">test speeches from four chambers, in French and English</span></div>
-      <div class="stat"><span class="stat-num">0.64</span><span class="stat-label">leaderboard CCC, valence <span class="muted">(first submission: 0.30)</span></span></div>
-      <div class="stat"><span class="stat-num">0.69</span><span class="stat-label">leaderboard CCC, arousal <span class="muted">(first submission: 0.23)</span></span></div>
+      <div class="stat"><span class="stat-num">0.51</span><span class="stat-label">leaderboard CCC, valence <span class="muted">(first submission: 0.30)</span></span></div>
+      <div class="stat"><span class="stat-num">0.67</span><span class="stat-label">leaderboard CCC, arousal <span class="muted">(first submission: 0.23)</span></span></div>
     </div>
   </div>
 </section>
@@ -84,7 +84,7 @@
 <section class="section alt" id="abstract">
   <div class="container narrow">
     <h2>Abstract</h2>
-    <p class="abstract">We predict the valence (pleasant vs. unpleasant) and arousal (calm vs. activated) of 372,812 speeches from four parliaments with no training label. Hand-written rules and seed words give noisy weak labels. A compact encoder trained from scratch on the debates turns them into context-aware scores. Our best hidden-label leaderboard score is a concordance correlation (CCC) of <strong>0.64 for valence and 0.69 for arousal</strong>. Our scores separate tributes from terror-attack debates on valence while both are activated. They also show that the French Sénat has calmed since 2012 and that the Assemblée nationale heated up with the 2022 legislature.</p>
+    <p class="abstract">We predict the valence (pleasant vs. unpleasant) and arousal (calm vs. activated) of 372,812 speeches from four parliaments with no training label. Hand-written rules and seed words give noisy weak labels. A compact encoder trained from scratch on the debates turns them into context-aware scores. Our best hidden-label leaderboard score is a concordance correlation (CCC) of <strong>0.51 for valence and 0.67 for arousal</strong>. Our scores separate tributes from terror-attack debates on valence while both are activated. They also show that the French Sénat has calmed since 2012 and that the Assemblée nationale heated up with the 2022 legislature.</p>
     <p class="abstract">On top of the model we built <strong>Debate Heat</strong>, a reading aid that turns a debate video into a second-by-second temperature from words, voice and overlap, explains every alert, and scores speech, never people.</p>
   </div>
 </section>
@@ -150,11 +150,10 @@
           <tr><td>Rules + ridge (V<sub>1</sub>/A<sub>1</sub>)</td><td>0.39</td><td>0.23–0.24</td><td>0.62–0.63</td></tr>
           <tr><td>v3 + V<sub>1</sub>/A<sub>1</sub> (S6)</td><td>0.48</td><td>0.40</td><td>0.88</td></tr>
           <tr><td>Encoder ensemble (S7b)</td><td>0.49</td><td>0.60</td><td>1.09</td></tr>
-          <tr><td>Reweighted ensemble (S9)</td><td>0.51</td><td>0.65</td><td>1.16</td></tr>
-          <tr class="ours"><td><strong>Final model</strong></td><td><strong>0.64</strong></td><td><strong>0.69</strong></td><td><strong>1.33</strong></td></tr>
+          <tr class="ours"><td><strong>Final model</strong></td><td><strong>0.51</strong></td><td><strong>0.67</strong></td><td><strong>1.18</strong></td></tr>
         </tbody>
       </table>
-      <p>Combining complementary predictors raises CCC from 0.30/0.23 to 0.64/0.69. The jump on arousal comes when the encoder ensemble enters the blend (0.40 → 0.60); the last step mainly lifts valence (0.51 → 0.64). This is a progression between submissions, not a controlled ablation, and leaderboard scores are development results rather than independent test estimates.</p>
+      <p>Combining complementary predictors raises CCC from 0.30/0.23 to 0.51/0.67. The jump on arousal comes when the encoder ensemble enters the blend (0.40 → 0.60). Valence gains less and remains our main weakness. This is a progression between submissions, not a controlled ablation, and leaderboard scores are development results rather than independent test estimates.</p>
     </div>
 
     <div class="split events">
@@ -202,11 +201,11 @@
     <div class="cards three tight">
       <article class="card">
         <h3>Within chambers</h3>
-        <p>The Sénat's arousal falls after 2012 (−0.21 ± 0.02&nbsp;SD). The Assemblée's arousal rises with the 2022 legislature, which has no absolute majority (0.530 → 0.545, +0.20&nbsp;SD), while its valence falls (0.472 → 0.460). The Commons and Congress rise steadily.</p>
+        <p>The Sénat's arousal falls after 2012 (−0.20 ± 0.02&nbsp;SD). The Assemblée's arousal rises with the 2022 legislature, which has no absolute majority (0.530 → 0.545, +0.20&nbsp;SD), while its valence falls (0.472 → 0.464). The Commons and Congress rise steadily.</p>
       </article>
       <article class="card">
         <h3>Between chambers</h3>
-        <p>US Congress has the most positive (+0.13&nbsp;SD) and the calmest speeches (−0.17&nbsp;SD). The Assemblée is the most aroused chamber (+0.23&nbsp;SD, against +0.09 for the Sénat). These gaps partly inherit the scale of the translated lexicon: indications, not proof.</p>
+        <p>US Congress has the most positive (+0.20&nbsp;SD) and the calmest speeches (−0.18&nbsp;SD). The Assemblée is the most aroused chamber (+0.24&nbsp;SD, against +0.10 for the Sénat). These gaps partly inherit the scale of the translated lexicon: indications, not proof.</p>
       </article>
       <article class="card">
         <h3>What remains open</h3>
