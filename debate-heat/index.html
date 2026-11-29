@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analyze a debate · Debate Heat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap">
+<section class="entry" id="entry">
+  <div class="en-head">
+    <h1>How heated is this debate?</h1>
+    <p class="lede">Pick a debate. It plays as if it were live: the temperature of the exchange, who drives it and which words, appear as the video goes, never ahead of it.</p>
+  </div>
+  <div class="en-sugg en-feat">
+    <div class="en-cards" id="vcards"><p class="small">Loading…</p></div>
+  </div>
+  <div class="en-own">
+    <h2>Or bring your own debate</h2>
+    <div class="en-box">
+      <label class="en-drop" id="drop" for="f-media">
+        <input type="file" id="f-media" accept="video/*,audio/*">
+        <span class="en-btn">Choose a video</span>
+        <span class="small">or drop a video or audio file here · it stays on your computer</span>
+      </label>
+      <div class="en-or"><span>or paste a link</span></div>
+      <form class="en-link" id="l-form">
+        <input type="url" id="l-url" placeholder="https://… link to a debate video" aria-label="Link to a debate video">
+        <button type="submit" class="copy">Analyze</button>
+      </form>
+      <div class="en-range small" id="l-range" hidden>
+        <label>Start at <input type="text" id="l-start" value="20:00" size="7" inputmode="numeric"></label>
+        <label>for <input type="number" id="l-dur" value="5" min="1" max="15" style="width:6ch"> min</label>
+        <span>Session videos usually open with 15 to 20 minutes of silent test card, and last hours: choose an excerpt of 15 minutes at most (about 11 MB a minute).</span>
+      </div>
+      <p class="small en-msg" id="l-msg" role="status"></p>
+      <div class="en-lang" role="radiogroup" aria-label="Language of the debate">
+        <span class="small">Language of the debate</span>
+        <label><input type="radio" name="lang" value="english" checked> English</label>
+        <label><input type="radio" name="lang" value="french"> French</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tb" id="tb" hidden aria-label="Video being analyzed">
+  <div class="tb-row">
+    <button type="button" class="chipbtn" id="tb-new">← Back</button>
+    <b class="tb-name" id="tbname"></b>
+    <div id="pprog" hidden><progress id="pbar" max="1"></progress> <span class="small" id="pprogt"></span> <button type="button" class="chipbtn" id="f-cancel" hidden>Stop</button></div>
+    <p class="small" id="psrc" role="status"></p>
+  </div>
+</section>
+
+<div class="st" id="an" hidden>
+  <div class="st-main" id="cinema">
+    <div class="st-vid">
+      <div class="pl-frame" id="frame">
+        <video id="pvideo" playsinline hidden></video>
+        <div class="vc" id="vc">
+          <button type="button" class="vc-b" id="vcPlay" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <span class="vc-t num" id="vcTime">0:00 / 0:00</span>
+          <input type="range" class="vc-seek" id="vcSeek" min="0" max="1000" step="1" value="0" aria-label="Position in the video">
+          <button type="button" class="vc-b" id="vcMute" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="i-vol" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="vc-b" id="vcFs" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path class="i-fs" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="i-fsx" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+        </div>
+        <div class="pl-set" id="pset"></div>
+        <div class="cap" id="cap" hidden><span class="cap-n" id="capN"></span><span class="cap-t" id="capT"></span></div>
+      </div>
+    </div>
+    <div class="hud" id="hud" aria-hidden="true">
+      <div class="hud-top"><span class="hud-k">Temperature</span>
+        <div class="hud-row"><span class="hud-v num" id="hT">–</span><span class="hud-tag" id="hTag">–</span></div>
+        <div class="hud-g"><b id="hG"></b><i id="hGt"></i></div></div>
+      <div class="hud-st"><div><span class="hud-k">Intensity</span><b class="num" id="hA">–</b></div><div><span class="hud-k">Tone</span><b class="num" id="hV">–</b></div><div><span class="hud-k">Reliability</span><b class="num" id="hR">–</b></div></div>
+      <div class="hud-st" id="hComp" hidden><div><span class="hud-k">Words</span><b class="num" id="hCt">–</b></div><div><span class="hud-k">Voice</span><b class="num" id="hCv">–</b></div><div><span class="hud-k">Overlap</span><b class="num" id="hCo">–</b></div></div>
+      <div class="hud-sp" id="hSp"></div>
+    </div>
+    <div class="st-tl">
+      <div class="st-tlh">
+        <span class="st-ctl" id="psim"><button type="button" class="copy" id="pplay">Play</button>
+          <select id="pspeed" aria-label="Speed"><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select></span>
+        <span class="num st-clock" id="pclock">0:00</span>
+        <b class="st-lab">Temperature</b>
+        <label class="small an-chk" title="Show only what has been said up to the playhead"><input type="checkbox" id="f-live" checked> Live</label>
+        <span class="an-legend small" id="chartLeg"></span>
+      </div>
+      <div id="chartT" class="an-chart"></div>
+    </div>
+  </div>
+  <aside class="st-side" aria-label="Reading now">
+    <div class="sd-temp">
+      <span class="sd-k">Temperature now</span>
+      <div class="sd-row"><span class="sd-v num" id="sT">–</span><span class="chip v-no" id="sTag">–</span></div>
+      <div class="gt sd-g"><b id="sG"></b><i class="thr" id="sGt"></i></div>
+      <p class="small" id="sNote">Last 30 seconds, all speakers. Rank from 0 to 100 against parliamentary speeches of the same length.</p>
+    </div>
+    <div class="sd-stats">
+      <div class="an-stat"><span class="k">Intensity</span><span class="v num" id="sA">–</span></div>
+      <div class="an-stat"><span class="k">Tone</span><span class="v num" id="sV">–</span></div>
+      <div class="an-stat"><span class="k">Reliability</span><span class="v num" id="sR">–</span></div>
+    </div>
+    <div class="sd-stats" id="sComp" hidden>
+      <div class="an-stat"><span class="k">Words</span><span class="v num" id="sCt">–</span></div>
+      <div class="an-stat"><span class="k">Voice</span><span class="v num" id="sCv">–</span></div>
+      <div class="an-stat"><span class="k">Overlap</span><span class="v num" id="sCo">–</span></div>
+    </div>
+    <div id="spkNow" class="sd-spk"></div>
+    <p class="small sd-meta" id="nowMeta"></p>
+  </aside>
+</div>
+
+<section class="dt" id="details" aria-label="Details">
+  <div class="dt-grid">
+    <div class="dt-col">
+      <div class="an-card"><h3>Intensity and tone, separately</h3><div id="chartAV" class="an-chart"></div>
+        <p class="small">Temperature = intensity + 0.3 × (50 − tone), kept between 0 and 100. Intensity sets the level; a negative tone adds up to 15 points, a positive one removes up to 15.</p></div>
+      <div class="an-card"><h3>Words that raise the temperature most</h3><div id="words"></div></div>
+    </div>
+    <div class="an-card"><h3>Hottest and coolest passages</h3><div id="hot"></div></div>
+  </div>
+</section>
+
+<section class="block" id="ped" hidden>
+  <h2>Who is speaking?</h2>
+  <p class="small">Speech-to-text does not know who speaks. Play the video and press 1, 2, 3… when someone starts speaking: the current passage and the following ones go to that speaker, up to your next choice. You can also fix a passage with its menu, or its text by clicking it. The analysis updates at once.</p>
+  <div class="opts"><label class="small">Speakers, in the order of keys 1, 2, 3… <input type="text" id="f-names" value="Moderator, Speaker A, Speaker B"></label></div>
+  <div class="opts" id="pedkeys"></div>
+  <div class="annot" id="pedrows"></div>
+  <div class="opts"><button type="button" class="copy" id="ped-vtt" style="margin-left:0">Download subtitles (.vtt)</button><button type="button" class="chipbtn" id="ped-copy">Copy the .vtt</button></div>
+</section>
+
+
+<section class="block howto">
+  <h2>How to read it</h2>
+  <div class="steps">
+    <div class="step"><b>1. Who said what, when</b><p>WhisperX transcribes the debate word by word, with the time of each word; pyannote.audio tells the voices apart and finds when two people speak at once.</p></div>
+    <div class="step"><b>2. Three signals</b><p><b>Words</b>: the first layer of our emotion model, built from 1.6 million parliamentary speeches: an established emotion word list, weighted by how telling each word is, ranked among parliamentary speeches. <b>Voice</b>: loudness, pitch and pace, against the speaker's own usual level. <b>Overlap</b>: people talking over each other.</p></div>
+    <div class="step"><b>3. One intensity, with its reliability</b><p>The signals are averaged with fixed weights (words 40 %, voice 45 %, overlap 15 %). Words count fully only after about 60 known words: on a few words they are mostly noise.</p></div>
+    <div class="step"><b>4. A duration rule</b><p>One heated sentence is not enough: the temperature must stay above the threshold for 20 seconds, with a reliability of at least 60/100. The tool describes, it does not judge.</p></div>
+  </div>
+  <p class="small">Intensity measures how charged the words and the voices are, not violence, toxicity or truth. Weights and windows are chosen, not fitted on labelled debates. Details in <a href="method.html">Method and biases</a>.</p>
+</section>
+
+<script src="engine.js"></script>
+<script src="debate.js"></script>
+<script src="asr.js"></script>
+<script src="analysis.js"></script>
+</main>
+</body>
+</html>

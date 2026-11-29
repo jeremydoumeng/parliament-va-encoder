@@ -1,0 +1,7 @@
+{
+ "platform": {
+  "model": "model/tg_v4.json",
+  "reference": "model/reference_tg_v4.json",
+  "label": "Lexique tg V4 (instrument provisoire)"
+ }
+}
