@@ -54,9 +54,6 @@ img { max-width: 100%; display: block; }
 .accent { color: var(--accent); font-weight: 600; }
 .authors { font-size: 18px; margin: 0 0 6px; }
 .authors span { display: inline-block; margin: 0 10px; white-space: nowrap; color: var(--navy); }
-.authors .li { display: inline-flex; vertical-align: -2px; margin-left: 4px; color: #0a66c2; opacity: .75; transition: opacity .15s ease; }
-.authors .li:hover { opacity: 1; }
-.authors .li svg { width: 15px; height: 15px; }
 .affiliation { color: var(--ink-soft); font-size: 15px; margin: 0 0 26px; }
 
 .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
