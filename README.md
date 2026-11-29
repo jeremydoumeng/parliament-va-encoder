@@ -1,5 +1,7 @@
 # Valence and arousal of parliamentary speeches, with an encoder trained from scratch
 
+**Project page, papers and demo: https://jeremydoumeng.github.io/parliament-va-encoder/**
+
 Predicts, for every speech, a valence and an arousal score in [0, 1] (targets `valence_chunks_weighted_mean`
 and `arousal_chunks_weighted_mean`, metric: Lin's concordance correlation coefficient).
 
