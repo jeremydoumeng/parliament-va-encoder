@@ -1,0 +1,29 @@
+# Scripted debate for filming: two fictional candidates and a moderator. Topic: the price of energy.
+# One line = one turn ("NAME: text"). Lines in square brackets are stage directions: never analysed.
+# Heated turns are over 70 words: a flagged moment needs about 40 words read (reliability), then 20 s above the threshold.
+# Play the heated turns in full, without cutting them: their length is what makes the reading reliable.
+# Names can be changed; a name containing "moderator", "host" or "chair" is never scored.
+[Calm tone. Both candidates speak calmly until the attack.]
+Moderator: Good evening, everyone. Tonight, two candidates debate the price of energy and the bills paid by households. Each has the same speaking time, and I will make sure it is respected. Candidate A, you have the floor to present your main proposal.
+Candidate A: Thank you. Our proposal has three parts. First, a price cap limited to low-income households, paid for by reviewing several tax breaks. Second, a plan to renovate poorly insulated homes, with support in every region. Finally, a public report every year, so that everyone can check the results.
+Moderator: Thank you. Candidate B, what is your priority on the same subject?
+Candidate B: I share the goal of renovation, and I propose to go faster. We want to cut the tax on electricity for two years and open negotiations with the suppliers. The cost is estimated at five billion a year. It would be covered by a temporary contribution from the companies whose profits have risen sharply.
+Moderator: Candidate A, how do you respond to the proposed tax cut?
+Candidate A: I respect the idea, but a general cut would be expensive without targeting the families concerned. It benefits the largest consumers first. Our choice is to focus the effort on low-income households and on renovating homes.
+[The tension rises: Candidate B attacks, loud voice, in one breath. About 35 seconds.]
+Candidate B: That is false, and you know it perfectly well. While you protect profits, entire families cannot heat their homes this winter. It is a scandal, it is a disgrace! Your contempt is unacceptable, it is outrageous, and people's anger is enormous. This situation is a disaster, an absolute emergency, and you refuse to hear it! Pensioners are terrified, families are desperate, and you dare to talk about tax breaks! It is shameful, it is scandalous, it is an insult to everyone who suffers in silence!
+[Candidate B's sustained heat is flagged near the end of the turn. Candidate A hits back at once, in the same tone. About 35 seconds.]
+Candidate A: How dare you! Your words are shameful, disgusting, scandalous. Your proposal is irresponsible, it is a disaster for our finances and a disgrace for our country. Your lies are unacceptable, it is an insult to everyone who works hard and pays the bill! You stir up anger, you play with people's fear, and it is outrageous. This contempt for the truth is appalling! I refuse this gutter debate, it is disgraceful, it is unacceptable, and voters deserve better than this outrage!
+[They interrupt each other: short turns, back to back, without pauses.]
+Candidate B: An insult? The real scandal is your record, it is your contempt!
+Candidate A: Let me finish! Your accusations are unacceptable, it is shameful!
+Candidate B: Unacceptable? The anger is huge, the crisis is here, it is an emergency!
+Candidate A: It is a disgrace, you are lying, it is scandalous!
+Candidate B: The scandal is you! Your contempt is outrageous!
+[The moderator raises a hand and takes the floor back, calmly.]
+Moderator: I will stop you both. Each of you will have the floor, but one at a time. Let us come back to the question: how do we actually help a family that receives a bill it cannot pay? Candidate B, you have one minute, without interruption.
+[Back to calm: the temperature comes down in about twenty seconds.]
+Candidate B: Thank you. In practice, a family in difficulty could ask to spread its bill over twelve months, at no cost. We would ban disconnections during the winter, and an adviser at the town hall would help fill in the application for support.
+Moderator: Candidate A, same question.
+Candidate A: We propose the same spreading, with a payment ceiling set according to income. The family would be referred to an approved builder to insulate the home, and the state would advance the cost of the work.
+Moderator: Thank you both. We now move on to the second topic of the evening.

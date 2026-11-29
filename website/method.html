@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Method and biases · Debate Heat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap">
+<div class="ph">
+  <h1>Method and biases</h1>
+  <p class="lede">How a recorded debate becomes a temperature curve, how much each signal can be trusted, where the default values come from, and what the platform cannot do.</p>
+</div>
+<section class="block prose">
+  <h2>Prepared beforehand, played as if live</h2>
+  <p>The three debates of the Analyze page were processed on the team's computer before being put online. While the video plays, the page shows only what has been said up to the playhead, so it looks and behaves like a live reading; nothing is computed in the browser.</p>
+  <ul>
+    <li><b>Words and times</b>: WhisperX transcribes the speech, then aligns every word to the sound, to about a tenth of a second.</li>
+    <li><b>Who speaks</b>: pyannote.audio separates the voices within the video and finds when two people speak at once. The team then names each voice by listening to the video.</li>
+  </ul>
+  <p><b>The exemption.</b> The contest rules forbid pre-trained models. <b>The organisers granted the team an exemption for the innovation task, on the condition that no pre-trained model is used for the leaderboard</b> (agreement given to the team on 28 November 2026). WhisperX and pyannote.audio only say what was said, when, and by which voice. The temperature itself uses no pre-trained model.</p>
+</section>
+<section class="block">
+  <h2>Three signals, one intensity</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Signal</th><th>What it measures</th><th>Compared with</th><th>Weight</th></tr></thead>
+    <tbody>
+      <tr><td><b>Words</b></td><td>Our own emotion model, built from 1.6 million parliamentary speeches: emotion word lists (about 35 hand-picked words per emotion and language, parliamentary routine such as “honourable” excluded), refined by statistical models and by a language model trained from scratch on 100 million words of parliamentary text, which reads each word in its context (it handles negations such as “not good”). Arousal for intensity, valence for tone.</td><td>classic word-based approaches: it reads negations such as “not good” correctly twice as often (4 test cases out of 5, against 2) and is about four times less swayed by the topic of a sentence</td><td class="num">40 %</td></tr>
+      <tr><td><b>Voice</b></td><td>loudness (50 %), pitch (30 %) and pace in words per second of speech (20 %) over the last 10 s</td><td>the same speaker's usual level in the whole video (median and spread)</td><td class="num">45 %</td></tr>
+      <tr><td><b>Overlap</b></td><td>share of the last 10 s where two people speak at once; 25 % or more reads as 100</td><td>–</td><td class="num">15 %</td></tr>
+    </tbody></table></div>
+  <div class="prose">
+    <p>Each signal is a rank from 0 to 100, 50 being usual. Intensity is their weighted mean; tone comes from the words only. <b>Reliability</b> is the share of the full weight actually available: words count fully after about 60 lexicon words (weight × n / (n + 63), the noise model of the NRC average measured on the contest data), voice after 3 seconds of voiced speech. With voice and overlap alone, reliability is 60 at most.</p>
+    <p><b>Why three signals and not words alone.</b> We measured how stable the words score is on short stretches of speech: on two consecutive windows of the same speech, its arousal agrees at 0.17 to 0.19 for 30 words (about 12 s), 0.22 to 0.29 for 60 words and 0.29 to 0.36 for 120 words. On a few seconds of debate, words alone are mostly noise; the voice reacts within seconds.</p>
+  </div>
+  <p class="small">Weights, windows and the 25 % overlap scale are choices of the team, not values fitted on data: no labelled debate exists to fit them. They are written in each analysis file.</p>
+</section>
+<section class="block prose">
+  <h2>Our emotion model</h2>
+  <p>Our model estimates, for each speech, how positive or negative the tone is and how calm or heated it is. It was built from more than 1.6 million speeches from the French National Assembly and Senate, the UK House of Commons, the US Congress and the Italian Parliament. No speech came with an emotion score, so we created our own reference points.</p>
+  <ul>
+    <li><b>Emotion vocabularies.</b> We start from established emotion word lists and around 35 carefully chosen words per emotion and per language, excluding words that sound emotional but are routine in parliament, such as “honourable”.</li>
+    <li><b>Learning from examples.</b> These first scores are refined by simple statistical models. They then train our own language model, built from scratch on over 100 million words of parliamentary text and able to read each word in its context.</li>
+    <li><b>Combining strengths.</b> The final score blends all these models.</li>
+  </ul>
+  <p><b>Robust and reliable.</b> Removing a fifth of our emotion words leaves the scores almost unchanged (correlation of at least 0.95). Two independently trained versions of the model agree closely (0.87 to 0.88). It detects that a negation such as “not good” reverses the tone twice as often as a simple word-based approach (4 test cases out of 5, against 2). Changing only the subject of a sentence moves its score about four times less than with a word-based approach.</p>
+  <p><b>On this platform.</b> The words signal of the debates uses the model's first layer, the emotion word list weighted by TF-IDF, which can be computed on any transcript in a fraction of a millisecond; the full model, which reads words in context, is the reference measure of the project.</p>
+</section>
+<section class="block">
+  <h2>One temperature</h2>
+  <div class="prose">
+    <p>The platform shows one main indicator, built so that intensity sets the level and tone only adjusts it:</p>
+    <p style="font: 600 1.05rem var(--mono); padding: 10px 14px; background: var(--tint); border-radius: 8px">Temperature = intensity + 0.3 × (50 − tone), kept between 0 and 100</p>
+    <p>Tone is a rank from 0 to 100 (low means negative). A negative tone adds up to 15 points, a positive one removes up to 15. Before any word is read, tone counts as neutral.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Example</th><th>Intensity</th><th>Tone</th><th>Temperature</th></tr></thead>
+    <tbody>
+      <tr><td>Intense and negative</td><td class="num">85</td><td class="num">10</td><td class="num">97</td></tr>
+      <tr><td>Intense and positive</td><td class="num">85</td><td class="num">80</td><td class="num">76</td></tr>
+      <tr><td>Calm and negative</td><td class="num">20</td><td class="num">5</td><td class="num">34</td></tr>
+    </tbody></table></div>
+  <p class="small">The 0.3 coefficient is a design choice, not a fitted value. Intensity and tone stay visible separately on the analysis page.</p>
+</section>
+<section class="block">
+  <h2>Flagged moments and default values</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Moment</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><b>The debate heats up</b></td><td>temperature ≥ 80 for 20 s, reliability ≥ 60</td></tr>
+      <tr><td><b>Sustained heat</b> (one speaker)</td><td>that speaker's temperature ≥ 80 for 20 s, reliability ≥ 60, while they are speaking</td></tr>
+      <tr><td>Rapid exchanges</td><td>at least 4 changes of speaker in 30 s (the moderator or chair does not count)</td></tr>
+      <tr><td>High reading, not reliable enough</td><td>temperature ≥ 80 for 20 s but reliability below 60: shown for transparency, never flagged</td></tr>
+    </tbody></table></div>
+  <p class="small">On a synthetic test debate (92 s, three voices, one heated exchange), the temperature stays between 80 and 88 for 16 s: below the 20-second rule, so nothing is flagged by default; with 14 s, “The debate heats up” is flagged at 1:08.</p>
+</section>
+<section class="block prose">
+  <h2>Ethical safeguards</h2>
+  <ul>
+    <li>Intensity measures how charged the words and voices are. It is not violence, toxicity, nor the truth of what is said, and it says nothing about the quality of arguments or the worth of a speaker.</li>
+    <li>No ranking of speakers, no public score. Flagged moments always show the words involved and the reliability, so a reader can dismiss them.</li>
+    <li><b>Voice.</b> Loudness, pitch and pace are only compared with the same speaker's level in the same video. pyannote.audio computes voice prints to tell the voices of one video apart; they are not kept, not compared across videos, and nobody is identified by their voice: names are added by hand. No face analysis.</li>
+    <li>Only public debates are used, and each analysis cites its source.</li>
+  </ul>
+</section>
+<section class="block">
+  <h2>Known biases and limits</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Bias</th><th>What we see</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Words ≠ heat</td><td>NRC scores the meaning of words: “crisis” or “war” read as intense even when said calmly; no negation</td><td>voice and overlap weigh 60 %; words shown</td></tr>
+      <tr><td>Politeness formulas</td><td>adding “I thank the Chair” lowers the words' arousal by 0.59 SD in English (team test on the same model)</td><td>no correction yet; words shown</td></tr>
+      <tr><td>Voice against the speaker's own level</td><td>someone who shouts all along reads as usual; a quiet speaker who raises their voice reads as heated</td><td>assumed: the tool looks for changes, not for loud people</td></tr>
+      <tr><td>Recording conditions</td><td>a microphone moved closer, or a camera change, can shift loudness</td><td>median over 10 s; duration rule</td></tr>
+      <tr><td>Speaker errors</td><td>pyannote can merge two similar voices or split one</td><td>voices named and checked by hand by listening</td></tr>
+      <tr><td>Speech-to-text errors</td><td>a misheard word can shift the words signal</td><td>words weigh 40 % at most and need about 60 lexicon words</td></tr>
+      <tr><td>Lag</td><td>the words signal looks back 30 s, so it falls about 30 s after the exchange calms down</td><td>voice and overlap react within 10 s</td></tr>
+      <tr><td>From Parliament to television</td><td>the words reference is transcribed parliamentary speech</td><td>ranks presented as relative to Parliament</td></tr>
+      <tr><td>No human validation</td><td>weights are chosen, not fitted; tested on one synthetic debate only</td><td>blind annotation of debate excerpts planned</td></tr>
+    </tbody></table></div>
+</section>
+<section class="block prose">
+  <h2>The Demo page</h2>
+  <p>The scripted debate of the Demo page is still read the earlier way: its text is scored in the browser by the team's provisional lexicon (format <code>lexicon-v1</code>), each reading being a rank among 25,000 parliamentary speeches of the same language and length. There, reliability is the weakest of three checks: length (60 words for a full mark), coverage of the vocabulary, and stability when 20 % of the words are removed at random. No voice is analysed on that page.</p>
+</section>
+<script>loadData().then(() => chrome("method.html"));</script>
+</main>
+</body>
+</html>

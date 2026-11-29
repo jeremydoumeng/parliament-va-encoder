@@ -1,0 +1,29 @@
+[
+ {
+  "id": "fr-presidential-2017",
+  "title": "French presidential debate: Le Pen and Macron on SFR",
+  "source": "Public Sénat, 3 May 2017 (YouTube)",
+  "lang": "fr",
+  "duration": 156,
+  "speakers": 2,
+  "thumb": "data/videos/fr-presidential-2017.jpg"
+ },
+ {
+  "id": "nyc-mayor-2025",
+  "title": "New York mayoral primary debate: Cuomo and Mamdani",
+  "source": "NBC News, 4 June 2025 (YouTube)",
+  "lang": "en",
+  "duration": 124,
+  "speakers": 4,
+  "thumb": "data/videos/nyc-mayor-2025.jpg"
+ },
+ {
+  "id": "uk-pmqs-2022",
+  "title": "Prime Minister's Questions: Sunak and Blackford",
+  "source": "The Independent, 2 November 2022 (YouTube)",
+  "lang": "en",
+  "duration": 165,
+  "speakers": 2,
+  "thumb": "data/videos/uk-pmqs-2022.jpg"
+ }
+]
