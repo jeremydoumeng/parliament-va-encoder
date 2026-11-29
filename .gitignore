@@ -1,0 +1,18 @@
+.DS_Store
+__pycache__/
+
+# working-tree artefacts from the other branches (never part of the project page)
+.venv/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+data/
+outputs/
+checkpoints/
+prototype/
+runs/
+# local worktrees nested inside the main checkout
+.paper-wt/
+.sp-wt/
