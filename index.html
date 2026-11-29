@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Emotion in Parliament without Labels · Debate Heat</title>
-  <meta name="description" content="Weakly supervised valence and arousal prediction for French, British and US parliamentary speeches, and Debate Heat, a thermometer for parliamentary debate. Hi!ckathon, Hi! PARIS 2026.">
-  <meta property="og:title" content="Emotion in Parliament without Labels · Debate Heat">
-  <meta property="og:description" content="Weakly supervised valence and arousal prediction for 1.24M parliamentary speeches, and a live, explainable thermometer for debates.">
+  <title>Debate Heat · Measuring Emotion in Parliamentary Speech Without a Single Label</title>
+  <meta name="description" content="Valence and arousal of 372,812 speeches from four parliaments, predicted without a single training label, and Debate Heat, a thermometer for parliamentary debate. Hi!ckathon, Hi! PARIS 2026.">
+  <meta property="og:title" content="Debate Heat · Measuring Emotion in Parliamentary Speech Without a Single Label">
+  <meta property="og:description" content="Valence and arousal for four parliaments without a single label (leaderboard CCC 0.64 / 0.69), and an explainable thermometer for parliamentary debate.">
   <meta property="og:image" content="static/images/fig_pipeline.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +16,6 @@
 </head>
 <body>
 
-<!-- Draft banner: delete this block when the page is final -->
-<div class="draft-banner">Draft preview · numbers follow paper v3 and may still change</div>
-
 <header class="hero">
   <div class="container narrow center">
     <div class="logos">
@@ -26,16 +23,16 @@
       <img class="logo-hiparis" src="static/images/logo_hiparis.png" alt="Hi! PARIS, the Paris centre for artificial intelligence for society of HEC Paris and Institut Polytechnique de Paris">
     </div>
     <p class="venue">Hi!ckathon · Hi! PARIS · 2026</p>
-    <h1 class="title">Emotion in Parliament without Labels</h1>
-    <p class="subtitle">Weakly supervised valence and arousal prediction, and <span class="accent">Debate Heat</span>, a thermometer for parliamentary debate</p>
+    <h1 class="title">Measuring Emotion in Parliamentary Speech Without a Single Label</h1>
+    <p class="subtitle">Valence and arousal for four parliaments from weak supervision, and <span class="accent">Debate Heat</span>, a thermometer for parliamentary debate</p>
 
     <p class="authors">
       <span>Raphaël Craipeau <a class="li" href="#" target="_blank" rel="noopener" aria-label="Raphaël Craipeau on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
       <span>Jérémy Doumeng <a class="li" href="#" target="_blank" rel="noopener" aria-label="Jérémy Doumeng on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
       <span>Thomas Garabédian <a class="li" href="#" target="_blank" rel="noopener" aria-label="Thomas Garabédian on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
       <span>Alexandre Kok <a class="li" href="#" target="_blank" rel="noopener" aria-label="Alexandre Kok on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
-      <span>Guillaume Grimaud <a class="li" href="#" target="_blank" rel="noopener" aria-label="Guillaume Grimaud on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
       <span>Máté Gábor Seidl <a class="li" href="#" target="_blank" rel="noopener" aria-label="Máté Gábor Seidl on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
+      <span>Guillaume Grimaud <a class="li" href="#" target="_blank" rel="noopener" aria-label="Guillaume Grimaud on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
     </p>
     <p class="affiliation">Team 19</p>
 
@@ -52,7 +49,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
         Code
       </a>
-      <a class="btn" href="#" target="_blank" rel="noopener">
+      <a class="btn" href="debate-heat/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>
         Live demo
       </a>
@@ -70,15 +67,15 @@
 <section class="section">
   <div class="container">
     <figure class="figure">
-      <a href="static/images/fig_pipeline.png" target="_blank" rel="noopener"><img src="static/images/fig_pipeline.png" alt="Left: the model training pipeline from speeches through rule teachers, student models and a blend to the leaderboard. Right: the Debate Heat live app on a U.S. Senate debate."></a>
+      <a href="static/images/fig_pipeline.png" target="_blank" rel="noopener"><img src="static/images/fig_pipeline.png" alt="Left: the model training pipeline from speeches through rules, student models and a blend to the leaderboard. Right: the Debate Heat live app on a U.S. Senate debate."></a>
       <figcaption><strong>From a label-free model to a live thermometer.</strong> Our Task&nbsp;1 model (left) becomes the words signal of Debate Heat (right); any valence/arousal model can be plugged in. Right: the live app on a U.S. Senate debate, with subtitles highlighting the words behind the score, the current temperature, and the timeline with the alert level (80).</figcaption>
     </figure>
 
     <div class="stats">
-      <div class="stat"><span class="stat-num">1.24M</span><span class="stat-label">French, British and US speeches, 1988–2026</span></div>
-      <div class="stat"><span class="stat-num">0</span><span class="stat-label">labels and pre-trained models in the leaderboard model</span></div>
-      <div class="stat"><span class="stat-num">0.51</span><span class="stat-label">leaderboard CCC, valence <span class="muted">(raw lexicon: 0.27)</span></span></div>
-      <div class="stat"><span class="stat-num">0.65</span><span class="stat-label">leaderboard CCC, arousal <span class="muted">(raw lexicon: 0.13)</span></span></div>
+      <div class="stat"><span class="stat-num">0</span><span class="stat-label">training labels and downloaded pre-trained weights in the leaderboard model</span></div>
+      <div class="stat"><span class="stat-num">372,812</span><span class="stat-label">test speeches from four chambers, in French and English</span></div>
+      <div class="stat"><span class="stat-num">0.64</span><span class="stat-label">leaderboard CCC, valence <span class="muted">(first submission: 0.30)</span></span></div>
+      <div class="stat"><span class="stat-num">0.69</span><span class="stat-label">leaderboard CCC, arousal <span class="muted">(first submission: 0.23)</span></span></div>
     </div>
   </div>
 </section>
@@ -87,8 +84,8 @@
 <section class="section alt" id="abstract">
   <div class="container narrow">
     <h2>Abstract</h2>
-    <p class="abstract">We predict the valence and arousal of 372,812 French, British and US parliamentary speeches without labelled training data or pre-trained models. Rules over the provided lexical features act as noisy teachers, de-noised by ridge students and a RoBERTa-style encoder trained from scratch on the chambers' own text. A fixed-weight blend, calibrated for the concordance correlation coefficient (CCC), reaches CCC 0.51 (valence) and 0.65 (arousal) on the leaderboard, against 0.27/0.13 for the raw lexicon features. A post-hoc comparison with three open LLMs, never used by the model, shows which findings hold under every method: US Congress is the most positive and the calmest chamber, and the Sénat has calmed since 2012.</p>
-    <p class="abstract">On top of the model we built <strong>Debate Heat</strong>, a reading aid that turns a debate video into a second-by-second temperature from words, voice and overlap, explains every spike, and scores speech, never people.</p>
+    <p class="abstract">We predict the valence (pleasant vs. unpleasant) and arousal (calm vs. activated) of 372,812 speeches from four parliaments with no training label. Hand-written rules and seed words give noisy weak labels. A compact encoder trained from scratch on the debates turns them into context-aware scores. Our best hidden-label leaderboard score is a concordance correlation (CCC) of <strong>0.64 for valence and 0.69 for arousal</strong>. Our scores separate tributes from terror-attack debates on valence while both are activated. They also show that the French Sénat has calmed since 2012 and that the Assemblée nationale heated up with the 2022 legislature.</p>
+    <p class="abstract">On top of the model we built <strong>Debate Heat</strong>, a reading aid that turns a debate video into a second-by-second temperature from words, voice and overlap, explains every alert, and scores speech, never people.</p>
   </div>
 </section>
 
@@ -96,8 +93,8 @@
 <section class="section" id="why">
   <div class="container narrow">
     <h2>Why it matters</h2>
-    <p>Political speech is getting more emotional: the share of Assemblée nationale speeches in an emotional register rose from 27&nbsp;% in 2007 to about 40&nbsp;% with the 2022 legislature, and emotive rhetoric peaks in high-profile debates. Ahead of the 2027 French elections, citizens mostly see debates through viral clips cut from hours of sessions, and nobody can say <em>how heated</em> a debate is, <em>why</em>, and whether it is escalating.</p>
-    <p>Measuring it is hard: no speech in the challenge comes with a target, the four chambers speak two languages, and the metric, Lin's concordance correlation coefficient, also penalises a wrong mean or scale.</p>
+    <p>Is political debate getting more heated? Does this differ across countries or around major events? Heated debate feeds polarisation and erodes trust in institutions, yet citizens mostly see it through short viral clips. The share of Assemblée nationale speeches in an emotional register rose from 27&nbsp;% in 2007 to about 40&nbsp;% with the 2022 legislature, and emotive rhetoric peaks in high-profile debates such as Prime Minister's Questions. Ahead of the 2027 French elections, nobody can say <em>how heated</em> a debate is, <em>why</em>, and whether it is escalating.</p>
+    <p>Answering requires an affect score for every speech. Following the circumplex model, each speech is described by its valence and its arousal in [0,&nbsp;1]. Yet the training set has <strong>no target</strong>: 869,896 speeches from the French Assemblée and Sénat, the UK House of Commons and the US Congress (217,474 each, 1988 to 2026), plus 438,394 unlabelled Italian speeches. Predictions are scored by Lin's concordance correlation coefficient (CCC) on a hidden test set. Unlike Pearson <em>r</em>, CCC also penalises a wrong mean or spread, so a model must get both the ranking <em>and</em> the scale right.</p>
   </div>
 </section>
 
@@ -106,33 +103,35 @@
   <div class="container">
     <h2 class="center">How the model learns without labels</h2>
     <figure class="figure">
-      <a href="static/images/fig_model.png" target="_blank" rel="noopener"><img src="static/images/fig_model.png" alt="Model diagram with a lexical path (rule teachers, ridge students, fastText and SemAxis) and a contextual path (tokenizer and masked language modelling, per-axis fine-tuning, document distillation), joined by a blend and calibration."></a>
-      <figcaption><strong>Leaderboard model.</strong> A <em>lexical path</em> turns the provided features into rule-based pseudo-labels (V<sub>0</sub>, A<sub>0</sub>), de-noised by ridge students (V<sub>1</sub>, A<sub>1</sub>), and fastText/SemAxis gives sentence-level ones; a <em>contextual path</em> trains an encoder on the raw text from them. All parts are blended and calibrated for CCC.</figcaption>
+      <a href="static/images/fig_model.png" target="_blank" rel="noopener"><img src="static/images/fig_model.png" alt="Model diagram: a lexical path turning hand-written rules into noisy scores refined by ridge students and seed words into pseudo-labels, and a contextual path training a transformer from scratch, blended per parliament."></a>
+      <figcaption><strong>Our model.</strong> A <em>lexical path</em> turns hand-written rules into noisy scores refined by ridge students and turns seed words into pseudo-labels. A <em>contextual path</em> trains a transformer from scratch on the debates to learn these scores with context. All parts are blended per parliament.</figcaption>
     </figure>
 
     <div class="cards">
       <article class="card">
-        <h3>1 · Rule teachers</h3>
-        <p>NRC-VAD statistics corrected for negation, procedure and length: lexicon averages are standardised within language × lexicon-count cells, and procedural formulas get calm constants.</p>
+        <h3>1 · Rules and students</h3>
+        <p>The valence rule starts from the supplied NRC-VAD word averages, corrected for negation, lexical coverage and procedural phrases; the arousal rule adds exclamations, imperatives and intensifiers. Ridge models on native-language TF-IDF and GloVe features learn these scores out of fold (V<sub>1</sub>, A<sub>1</sub>).</p>
       </article>
       <article class="card">
-        <h3>2 · Students</h3>
-        <p>Ridge models on TF-IDF of the native text and on GloVe features learn the teachers out of fold, mixed back in proportion to the teacher's reliability, n/(n+5).</p>
+        <h3>2 · Seed axes</h3>
+        <p>About 35 seed words per pole in English, French and Italian, avoiding parliamentary false friends (ritual politeness, "fight against X"). FastText vectors trained per language define one axis per pair of poles (SemAxis); the 5&nbsp;% most extreme sentences become 706k pseudo-labels.</p>
       </article>
       <article class="card">
         <h3>3 · Encoder from scratch</h3>
-        <p>A 64k SentencePiece tokenizer and a randomly initialised RoBERTa-base, pre-trained by masked language modelling on the training and Italian speeches (108M tokens, 24 min on one H100), then fine-tuned per axis on 706k extreme pseudo-labelled sentences.</p>
+        <p>A 64k SentencePiece tokenizer and a randomly initialised RoBERTa-base (12 layers, about 135M parameters), pre-trained by masked language modelling on 108M tokens of competition text, then fine-tuned with a Huber loss. Its document variant reads the original-language text and reaches a held-out <em>r</em> of 0.92.</p>
       </article>
       <article class="card">
-        <h3>4 · Calibrated for CCC</h3>
-        <p>For a fixed correlation, CCC is highest when the prediction has the target's mean and spread. Parts are z-scored, blended with fixed weights and mapped to μ + σz, never shrunk.</p>
+        <h3>4 · Blend for CCC</h3>
+        <p>Each part is z-scored <em>within its parliament</em> and averaged; the weighted blend is mapped back to the [0,&nbsp;1] scale. Since CCC rewards the right spread, predictions are never shrunk towards the mean.</p>
       </article>
     </div>
 
     <figure class="figure figure-small">
       <a href="static/images/fig_data.png" target="_blank" rel="noopener"><img src="static/images/fig_data.png" alt="Bar chart: speeches with 1 to 2 lexicon words are 11 percent of the test set but carry 63 percent of the valence variance and 60 percent of the arousal variance."></a>
-      <figcaption><strong>Short texts dominate the variance.</strong> Speeches with one or two lexicon words are 11&nbsp;% of the test set but carry 63&nbsp;% of the variance of raw NRC valence and 60&nbsp;% of that of arousal. Procedural formulas (e.g. "La parole est à") and duplicates ("Très bien!" appears 8,185 times) are handled explicitly.</figcaption>
+      <figcaption><strong>Short texts dominate the variance.</strong> Speeches with one or two lexicon words are 11.0&nbsp;% of the test set but carry 62.9&nbsp;% of the variance of raw NRC valence. Procedure is frequent (formulas such as "La parole est à" are about 22&nbsp;% of French test rows) and duplicates are common: the test set has only 307,663 unique texts and "Très bien&nbsp;!" appears 8,185 times. We score unique texts, detect procedural families, and group all cross-validation folds by template.</figcaption>
     </figure>
+
+    <p class="center muted narrow"><strong>Frugal by design:</strong> no external weights are downloaded or fine-tuned; the encoder sees each pre-training token only three times and is fine-tuned for one or two epochs; rules and students are lightweight linear models.</p>
   </div>
 </section>
 
@@ -142,42 +141,50 @@
     <h2 class="center">Results</h2>
     <div class="narrow">
       <table class="results">
-        <caption>Leaderboard CCC, and Spearman ρ with three open LLMs (post hoc, never used by the model)</caption>
+        <caption>Hidden-label leaderboard CCC (higher is better)</caption>
         <thead>
-          <tr><th rowspan="2">Model</th><th colspan="2">Leaderboard CCC</th><th colspan="2">ρ with LLMs</th></tr>
-          <tr><th>V</th><th>A</th><th>V</th><th>A</th></tr>
+          <tr><th>Submission</th><th>Valence</th><th>Arousal</th><th>Sum</th></tr>
         </thead>
         <tbody>
-          <tr><td>Raw NRC features (baseline)</td><td>0.27</td><td>0.13</td><td>0.31</td><td>0.20</td></tr>
-          <tr><td>Teachers + students (V<sub>1</sub>/A<sub>1</sub>)</td><td>0.39</td><td>0.24</td><td>0.35</td><td>0.33</td></tr>
-          <tr><td>50/50 with NRC V + encoder (EN), fastText A</td><td>0.48</td><td>0.40</td><td>–</td><td>–</td></tr>
-          <tr><td>+ per-axis encoders</td><td>0.49</td><td>0.60</td><td>–</td><td>–</td></tr>
-          <tr class="ours"><td><strong>Final model</strong></td><td><strong>0.51</strong></td><td><strong>0.65</strong></td><td>0.34</td><td>0.37</td></tr>
-          <tr class="sep"><td>LLM vs. LLM (mean pairwise)</td><td>–</td><td>–</td><td>0.58</td><td>0.80</td></tr>
+          <tr><td>Equal-weight hybrid (v3)</td><td>0.30</td><td>0.23</td><td>0.53</td></tr>
+          <tr><td>Rules + ridge (V<sub>1</sub>/A<sub>1</sub>)</td><td>0.39</td><td>0.23–0.24</td><td>0.62–0.63</td></tr>
+          <tr><td>v3 + V<sub>1</sub>/A<sub>1</sub> (S6)</td><td>0.48</td><td>0.40</td><td>0.88</td></tr>
+          <tr><td>Encoder ensemble (S7b)</td><td>0.49</td><td>0.60</td><td>1.09</td></tr>
+          <tr><td>Reweighted ensemble (S9)</td><td>0.51</td><td>0.65</td><td>1.16</td></tr>
+          <tr class="ours"><td><strong>Final model</strong></td><td><strong>0.64</strong></td><td><strong>0.69</strong></td><td><strong>1.33</strong></td></tr>
         </tbody>
       </table>
-      <p>Context learned from the chambers' own text carries activation that lexicon averages miss: arousal rises from 0.13 to 0.65. Valence gains less and is our main weakness. The three LLMs agree among themselves far more than with any leaderboard model, and that agreement does not follow the leaderboard: LLM judgements are no proxy for the target.</p>
+      <p>Combining complementary predictors raises CCC from 0.30/0.23 to 0.64/0.69. The jump on arousal comes when the encoder ensemble enters the blend (0.40 → 0.60); the last step mainly lifts valence (0.51 → 0.64). This is a progression between submissions, not a controlled ablation, and leaderboard scores are development results rather than independent test estimates.</p>
     </div>
 
-    <figure class="figure">
-      <a href="static/images/fig_robustness.png" target="_blank" rel="noopener"><img src="static/images/fig_robustness.png" alt="Three panels comparing chamber means of valence and arousal, and the arousal change from 2012 to 2018, for our model, three LLMs and the raw lexicon."></a>
-      <figcaption><strong>Do the findings depend on the method?</strong> Chamber means (a, b) and arousal change from ≤2012 to ≥2018 (c), in SD units of each method, on 20,000 test speeches (5,000 per chamber; bars: ±1.96 SE). LLMs used for this analysis only; green: holds for our final model and all three LLMs.</figcaption>
-    </figure>
+    <div class="split events">
+      <figure class="figure">
+        <a href="static/images/fig_events.png" target="_blank" rel="noopener"><img src="static/images/fig_events.png" alt="Bar chart of mean scores on tribute and terror-attack debates: on valence, tributes +1.36 (fastText) and +1.48 (encoder), terror attacks -0.26 and -0.66; on arousal, both event types are high for both methods."></a>
+        <figcaption>Mean scores (z within parliament) on tribute and terror-attack debates for the context-free fastText axes and our encoder.</figcaption>
+      </figure>
+      <div>
+        <h3 class="lead-h">Events change the sign, not the heat</h3>
+        <p>Tributes and terror-attack debates are both activated. Yet our encoder separates them by more than 2&nbsp;SD on valence (+1.48 vs. −0.66). The context-free fastText axes barely see the negativity of terror-attack debates (−0.26). <strong>Arousal alone would confuse commemoration with crisis.</strong></p>
+      </div>
+    </div>
 
     <div class="findings narrow">
       <div class="finding robust">
-        <h3>Holds under every method</h3>
+        <h3>Robustness</h3>
         <ul>
-          <li>US Congress is the most positive (+0.14 SD; LLMs +0.26) and the calmest chamber (−0.17; −0.29).</li>
-          <li>The Assemblée nationale is more aroused than the Sénat.</li>
-          <li>The Sénat has calmed since 2012 (−0.20 ± 0.07; each LLM −0.13 to −0.23).</li>
+          <li>Template-grouped folds prevent leakage between near-identical speeches.</li>
+          <li>Resampling 80&nbsp;% of the seed words leaves the axes almost unchanged (<em>r</em> ≥ 0.99 valence, ≥ 0.95 arousal).</li>
+          <li>Two encoder seeds agree at <em>r</em> = 0.87 (valence) and 0.88 (arousal).</li>
+          <li>On English sentence pairs, the encoder handles negation better than fastText (4 of 5 pairs vs. 2) and moves nearly 4× less when only the topic changes.</li>
         </ul>
       </div>
       <div class="finding fragile">
-        <h3>Depends on the method</h3>
+        <h3>Fairness and bias</h3>
         <ul>
-          <li>The English–French valence gap of the lexicon and the LLMs (+0.25 / +0.29 SD) vanishes in our model (+0.03).</li>
-          <li>The Commons' arousal rise (+0.20) is not significant for the LLMs (+0.07 ± 0.08).</li>
+          <li>The supplied NRC features were computed on English translations and make English speeches 0.25&nbsp;SD more positive than French ones; hence native-text training and per-parliament normalisation.</li>
+          <li>English-only training does not transfer to French (<em>r</em> = 0.03).</li>
+          <li>Exclamation marks are far more frequent in French transcripts (23&nbsp;% of rows vs. 0.3&nbsp;%), so short French approvals may be overrated on arousal.</li>
+          <li>No speaker or party enters the model.</li>
         </ul>
       </div>
     </div>
@@ -189,9 +196,23 @@
   <div class="container">
     <h2 class="center">Comparing four parliaments</h2>
     <figure class="figure">
-      <a href="static/images/fig_parliaments.png" target="_blank" rel="noopener"><img src="static/images/fig_parliaments.png" alt="Predicted valence and arousal per year for the Assemblée nationale, the Sénat, the UK House of Commons and the US Congress, and the chamber means with ellipses of plus or minus half a standard deviation."></a>
-      <figcaption><strong>Predicted emotionality per chamber.</strong> (a) Valence and (b) arousal per year; (c) chamber means with ellipses of ±0.5 SD. On the full test set, the Assemblée's arousal rises with the 2022 legislature without an absolute majority (from about 0.53 to 0.545) while its valence falls (0.471 → 0.46). Trends are a few hundredths wide and not causal.</figcaption>
+      <a href="static/images/fig_results.png" target="_blank" rel="noopener"><img src="static/images/fig_results.png" alt="Predicted valence and arousal per year for the Assemblée nationale, the Sénat, the UK House of Commons and the US Congress, and the chamber means with ellipses of plus or minus half a standard deviation."></a>
+      <figcaption>Predictions of our final model on the 372,812 test speeches. Mean valence (a) and arousal (b) per year and chamber. Chamber means with ±0.5&nbsp;SD (c).</figcaption>
     </figure>
+    <div class="cards three tight">
+      <article class="card">
+        <h3>Within chambers</h3>
+        <p>The Sénat's arousal falls after 2012 (−0.21 ± 0.02&nbsp;SD). The Assemblée's arousal rises with the 2022 legislature, which has no absolute majority (0.530 → 0.545, +0.20&nbsp;SD), while its valence falls (0.472 → 0.460). The Commons and Congress rise steadily.</p>
+      </article>
+      <article class="card">
+        <h3>Between chambers</h3>
+        <p>US Congress has the most positive (+0.13&nbsp;SD) and the calmest speeches (−0.17&nbsp;SD). The Assemblée is the most aroused chamber (+0.23&nbsp;SD, against +0.09 for the Sénat). These gaps partly inherit the scale of the translated lexicon: indications, not proof.</p>
+      </article>
+      <article class="card">
+        <h3>What remains open</h3>
+        <p>Trends are descriptive, not causal, and intervals ignore correlation within a sitting. The main remaining error is one of <em>scale</em>. Next: blind human annotation per language, rerun French and Italian seed axes, longer pre-training for cross-lingual transfer.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -207,11 +228,13 @@
           <li><span class="pill voice">Voice · 45&nbsp;%</span> loudness, pitch and pace, compared with the <em>same speaker</em> in the same video;</li>
           <li><span class="pill overlap">Overlap · 15&nbsp;%</span> how much people speak over each other.</li>
         </ul>
-        <p>A moment is flagged only after 20&nbsp;s above 80 with enough signal; each alert shows the words and voice change behind it, with a reliability score. A 2-minute clip takes about 3 minutes on a laptop CPU.</p>
+        <p>Temperature = intensity + 0.3&nbsp;(50 − tone). A moment is flagged only after 20&nbsp;s above 80 with enough signal; each alert shows the words and voice change behind it, with a reliability score. Transcription and speaker turns come from WhisperX and pyannote (pre-trained tools, allowed for Task&nbsp;2 only).</p>
+        <p>Three real debates are on the platform: Prime Minister's Questions 2022, the 2017 French presidential debate and a 2025 New York mayoral debate. A 2-minute clip takes about 3 minutes on a laptop CPU, and the page runs in the browser.</p>
+        <p><a class="btn" href="debate-heat/">Open the live demo</a></p>
       </div>
       <figure class="figure">
-        <a href="static/images/app_screenshot.jpg" target="_blank" rel="noopener"><img src="static/images/app_screenshot.jpg" alt="The Debate Heat app playing a U.S. Senate debate, with highlighted subtitle words, the current temperature and a timeline."></a>
-        <figcaption>The live app: subtitles highlight the words behind the score, the panel shows the current temperature, the timeline the alert level.</figcaption>
+        <a href="static/images/app_screenshot.jpg" target="_blank" rel="noopener"><img src="static/images/app_screenshot.jpg" alt="The Debate Heat app playing a debate, with highlighted subtitle words, the current temperature and a timeline."></a>
+        <figcaption>The app: subtitles highlight the words behind the score, the panel shows the current temperature, the timeline the alert level.</figcaption>
       </figure>
     </div>
 
@@ -223,17 +246,19 @@
     <div class="cards three">
       <article class="card">
         <h3>Who it is for</h3>
-        <p>Newsrooms and parliamentary channels finding the hot moments of long sessions; public-affairs teams watching a bill turn contentious; parliaments, researchers and citizens through a free "climate of the chamber" dashboard.</p>
+        <p><strong>Newsrooms and parliamentary channels</strong> finding the hot moments of long sessions and of the 2027 debates; <strong>public-affairs teams</strong> warned when a bill turns contentious (France has 3,526 registered interest representatives, who already pay for monitoring); <strong>parliaments, researchers and citizens</strong> through archives and a free "climate of the chamber" dashboard. Model: free civic tier, paid alerts and reports, media licences, and an API for monitoring platforms.</p>
       </article>
       <article class="card">
         <h3>What we learned</h3>
-        <p>Words alone are noisy on short spans (r ≈ 0.18 between consecutive 30-word windows), hence the voice signal. Politeness hides heat: "I thank the Chair" lowers the words' arousal by 0.59 SD.</p>
+        <p><strong>Heat has a sign:</strong> commemoration and crisis are equally intense but opposite in tone, so the temperature also reads tone. <strong>Words alone are noisy on short spans:</strong> on two consecutive 30-word windows of a speech, lexical arousal agrees only at <em>r</em> = 0.17–0.19, hence the voice signal.</p>
       </article>
       <article class="card">
         <h3>Safeguards</h3>
-        <p>Debate Heat describes speech, not people: no ranking of speakers, no score per politician, every alert shows its evidence. It measures intensity, not toxicity or truth, and only analyses public debates.</p>
+        <p>Debate Heat <strong>describes speech, not people</strong>: no ranking of speakers, no score per politician, and every alert shows its words so a reader can dismiss it. It measures intensity, not toxicity or truth. Voice prints are not kept, names are added by hand, and only public debates are analysed, each with its source.</p>
       </article>
     </div>
+
+    <p class="takeaway"><strong>Key takeaway.</strong> A credible thermometer reads tone and intensity, words and voice, shows its evidence, and scores speech, never people.</p>
   </div>
 </section>
 
@@ -246,8 +271,8 @@
         <a href="papers/scientific.pdf" target="_blank" rel="noopener" class="paper-thumb"><img src="static/images/thumb_scientific.png" alt="First page of the scientific paper"></a>
         <div class="paper-body">
           <p class="paper-kind">Scientific paper · Task 1 · 2 pages</p>
-          <h3>Emotion in Parliament without Labels: Weakly Supervised Valence and Arousal Prediction</h3>
-          <p>The leaderboard model: rule teachers, student models, an encoder trained from scratch, and a calibration derived from the CCC; robustness of the findings against three open LLMs.</p>
+          <h3>Debate Heat: Measuring Emotion in Parliamentary Speech Without a Single Label</h3>
+          <p>The leaderboard model: rules and ridge students, seed axes, an encoder trained from scratch and a per-parliament blend; robustness, fairness, and what the scores show about four parliaments.</p>
           <a class="btn" href="papers/scientific.pdf" target="_blank" rel="noopener">PDF</a>
         </div>
       </article>
@@ -270,18 +295,18 @@
     <h2>BibTeX</h2>
     <div class="bib">
       <button class="copy" data-target="bib-scientific" type="button">Copy</button>
-<pre id="bib-scientific"><code>@misc{hiparis2026emotion,
-  title        = {Emotion in Parliament without Labels: Weakly Supervised Valence and Arousal Prediction},
-  author       = {Craipeau, Rapha{\"e}l and Doumeng, J{\'e}r{\'e}my and Garab{\'e}dian, Thomas and Kok, Alexandre and Grimaud, Guillaume and Seidl, M{\'a}t{\'e} G{\'a}bor},
+<pre id="bib-scientific"><code>@misc{hiparis2026debateheat_scientific,
+  title        = {Debate Heat: Measuring Emotion in Parliamentary Speech Without a Single Label},
+  author       = {Craipeau, Rapha{\"e}l and Doumeng, J{\'e}r{\'e}my and Garab{\'e}dian, Thomas and Kok, Alexandre and Seidl, M{\'a}t{\'e} G{\'a}bor and Grimaud, Guillaume},
   howpublished = {Hi!ckathon, Hi! PARIS},
   year         = {2026}
 }</code></pre>
     </div>
     <div class="bib">
       <button class="copy" data-target="bib-white" type="button">Copy</button>
-<pre id="bib-white"><code>@misc{hiparis2026debateheat,
+<pre id="bib-white"><code>@misc{hiparis2026debateheat_white,
   title        = {Debate Heat: a Thermometer for Parliamentary Debate},
-  author       = {Craipeau, Rapha{\"e}l and Doumeng, J{\'e}r{\'e}my and Garab{\'e}dian, Thomas and Kok, Alexandre and Grimaud, Guillaume and Seidl, M{\'a}t{\'e} G{\'a}bor},
+  author       = {Craipeau, Rapha{\"e}l and Doumeng, J{\'e}r{\'e}my and Garab{\'e}dian, Thomas and Kok, Alexandre and Seidl, M{\'a}t{\'e} G{\'a}bor and Grimaud, Guillaume},
   howpublished = {Hi!ckathon, Hi! PARIS, white paper},
   year         = {2026}
 }</code></pre>
